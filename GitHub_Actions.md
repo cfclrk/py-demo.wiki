@@ -24,13 +24,13 @@ Appropriate MIME types for an executable binary might be any of:
   - `application/x-mach-binary`: A MacOS executable binary
   - `application/x-executable`: A Linux executable binary
 
-While some repositories simply make all release assets of type
+While some repositories simply set the content type for all release assets to
 `application/octet-stream`, I think it's best to narrow things down as much as
-possible. This can be very helpful to programs that attempt to download the
+possible. This can be really helpful to programs that attempt to download the
 relevant asset.
 
-For example, say I want to programatically fetch a GitHub Release asset suitable
-for my MacBook. I might write a script like this:
+For example, say I want to programmatically fetch a GitHub Release asset
+suitable for my MacBook. I might write a script like this:
 
     repoUrl=https://api.github.com/repos/cfclrk/py-demo
 
@@ -41,7 +41,7 @@ for my MacBook. I might write a script like this:
         $repoUrl/releases/assets/$assetId \
         -o py-demo
 
-Without being able to filter assets by their `content_type`, you would have to
+Without being able to filter assets by their `content_type`, I would have to
 invent heuristics like "is this asset's name something like blah-darwin-amd64 or
 balh-darwin-x86_64?"
 
