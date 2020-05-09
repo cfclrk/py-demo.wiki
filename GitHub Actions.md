@@ -24,9 +24,9 @@ Appropriate MIME types for an executable binary might be any of:
   - `application/x-mach-binary`: A MacOS executable binary
   - `application/x-executable`: A Linux executable binary
 
-Some repositories choose just set `content-type` to `application/octet-stream`
-for every asset. This works, but I think it's best to narrow things down as much
-as possible. Using more specific content types can be really helpful to programs
+Some repositories just set the `content-type` to `application/octet-stream` for
+every asset. This works, but I think it's best to narrow things down as much as
+possible. Using more specific content types can be really helpful to programs
 that attempt to discover and download assets.
 
 For example, say I want to programmatically fetch a GitHub Release asset
