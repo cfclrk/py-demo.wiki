@@ -32,18 +32,20 @@ that attempt to discover and download assets.
 For example, say I want to programmatically fetch a GitHub Release asset
 suitable for my MacBook. I might write a script like this:
 
-    repoUrl=https://api.github.com/repos/cfclrk/py-demo
+``` bash
+repoUrl=https://api.github.com/repos/cfclrk/py-demo
 
-    assetId=$(curl -s $repoUrl/releases/latest \
-        | jq '.assets[] | select(.content_type == "application/x-mach-binary").id')
+assetId=$(curl -s $repoUrl/releases/latest \
+    | jq '.assets[] | select(.content_type == "application/x-mach-binary").id')
 
-    curl -sSL -H "Accept: application/octet-stream" \
-        $repoUrl/releases/assets/$assetId \
-        -o py-demo
+curl -sSL -H "Accept: application/octet-stream" \
+    $repoUrl/releases/assets/$assetId \
+    -o py-demo
+```
 
 Without being able to filter assets by their `content_type`, I would have to
-invent heuristics like "is this asset's name something like blah-darwin-amd64 or
-balh-darwin-x86_64?"
+invent heuristics like "is this asset's name something like `.*-darwin-amd64` or
+`.*-darwin-x86_64`?"
 
 [octet-stream]: https://kb.iu.edu/d/agtj
 [mime-type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types
