@@ -4,7 +4,7 @@ PyPI hosts python packages excellently, so there is really no reason to create a
 GitHub Release for a python project unless you are creating and distributing
 executable binaries.
 
-## content-type background
+## content-type
 
 All assets included in a GitHub Release must specify a `content-type` which can
 be any [MIME type][mime-type]. A MIME type is just a short string that helps to
@@ -16,7 +16,7 @@ When _downloading_ a release asset from GitHub, the GitHub documentation
 suggests setting the `Accept` header to [application/octet-stream][octet-stream]
 (which is the most general content-type that exists).
 
-### content-type for an executable binary
+## content-type for an executable binary
 
 Appropriate MIME types for an executable binary might be any of:
 
