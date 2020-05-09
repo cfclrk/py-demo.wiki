@@ -1,16 +1,20 @@
-# GitHub Release
+# Releases
+
+PyPI hosts python packages excellently, so there is really no reason to create a
+GitHub Release for a python project unless you are creating and distributing
+executable binaries.
 
 ## content-type
 
 All assets included in a release have a content type which can be any [MIME
-type][mime-type]. A MIME type is just a short string which helps to indicate
-what sort of file something is (a zip? a text file? an image?) so that clients
-might choose how to best deal with this file. In this sense, MIME types are
-similar to [magic numbers][magic-number].
+type][mime-type]. A MIME type is just a short string that helps to indicate what
+sort of file something is (a zip? a text file? an image?) so that clients might
+choose how to best deal with this file. In this sense, MIME types are similar to
+[magic numbers][magic-number].
 
-When _downloading_ a release asset, the GitHub documentation suggests setting
-the `Accept` header to [application/octet-stream][octet-stream], which is the
-most general content-type that exists.
+When _downloading_ a release asset from GitHub, the GitHub documentation
+suggests setting the `Accept` header to [application/octet-stream][octet-stream]
+(which is the most general content-type that exists).
 
 ### wheel
 
