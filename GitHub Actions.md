@@ -1,10 +1,24 @@
-# Releases
+# Test and lint on every push
 
-PyPI hosts python packages excellently, so there is really no reason to create a
-GitHub Release for a python project unless you are creating and distributing
-executable binaries.
+Should we use pylint?
 
-## content-type
+# Release when tag is pushed
+
+Releasing a python project should mean pushing a new version of the project to a
+PyPI repository (either _the_ [PyPI][pypi] or a private PyPI repository).
+
+In some cases, if you also choose to release a binary executable per OS (say,
+using [pyinstaller][pyinstaller]), creating a new release would also involve
+uploading the binaries somewhere.
+
+## GitHub Release
+
+First off: python projects usually shouldn't need GitHub Releases. A
+[PyPI][pypi] repository should be the go-to mechanism distributing python
+projects. The only reason to create a GitHub Release is to distribute executable
+binaries if you are creating them.
+
+### content-type
 
 All assets included in a GitHub Release must specify a `content-type` which can
 be any [MIME type][mime-type]. A MIME type is just a short string that helps to
@@ -16,7 +30,7 @@ When _downloading_ a release asset from GitHub, the GitHub documentation
 suggests setting the `Accept` header to [application/octet-stream][octet-stream]
 (which is the most general content-type that exists).
 
-## content-type for an executable binary
+### content-type for an executable binary
 
 Appropriate MIME types for an executable binary might be any of:
 
@@ -47,6 +61,8 @@ Without being able to filter assets by their `content_type`, I would have to
 invent heuristics like "is this asset's name something like `.*-darwin-amd64` or
 `.*-darwin-x86_64`?"
 
-[octet-stream]: https://kb.iu.edu/d/agtj
-[mime-type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types
 [magic-number]: https://en.wikipedia.org/wiki/File_format#Magic_number
+[mime-type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types
+[octet-stream]: https://kb.iu.edu/d/agtj
+[pyinstaller]: https://pyinstaller.readthedocs.io/en/stable/
+[pypi]: https://pypi.org/
