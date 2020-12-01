@@ -2,8 +2,14 @@
 
 See:
 
-  - https://blog.ionelmc.ro/2014/05/25/python-packaging/
-  - https://hynek.me/articles/testing-packaging/
+- https://blog.ionelmc.ro/2014/05/25/python-packaging/
+- https://hynek.me/articles/testing-packaging/
+- http://andrewsforge.com/article/python-new-package-landscape/
+- https://docs.pytest.org/en/latest/goodpractices.html#choosing-a-test-layout-import-rules
+
+setuptools doc:
+
+- https://setuptools.readthedocs.io/en/latest/setuptools.html#using-a-src-layout
 
 # Packaging
 
@@ -11,7 +17,9 @@ See:
 
 It's not a question of _whether_ we should use the `pyproject.toml`, but _when_.
 
-## Other tools
+Theoretically PEP517 should let us get rid of all the "pip install -U pip
+setuptools" stuff in the GitHub Actions workflows (not to mention local
+development).
 
 As of python 3.9, the [official documentation][distributing] still recommends
 using `setuptools`, `wheel`, and `twine`.
@@ -19,7 +27,7 @@ using `setuptools`, `wheel`, and `twine`.
 The python packaging landscape is pretty full with tools trying to be compatible
 with the `pyproject.toml`.
 
-  - [pep517][pep517-tool] which you can currently use like:
+- [pep517][pep517-tool] which you can currently use like:
 
   ```bash
   python -m pep517.build path/to/source
@@ -33,11 +41,11 @@ with the `pyproject.toml`.
   [python-build][python-build] as a CLI. See:
   https://github.com/pypa/pep517/issues/91
 
-  - [poetry][poetry]
+- [poetry][poetry]
 
-  - [python-build][python-build]: Adopted into PyPA.
+- [python-build][python-build]: Adopted into PyPA.
 
-  - [pipenv][pipenv]: Recommended by the PyPA. Uses a non-standard `Pipfile`.
+- [pipenv][pipenv]: Recommended by the PyPA. Uses a non-standard `Pipfile`.
 
 [pep517-tool]: https://pypi.org/project/pep517/
 [poetry]: https://python-poetry.org/
