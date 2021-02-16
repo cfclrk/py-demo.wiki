@@ -44,23 +44,27 @@ with the `pyproject.toml`.
 
 - [poetry][poetry]
 
-- [python-build][python-build]: Adopted into PyPA.
+- [python-build][python-build]: Adopted into [PyPA][pypa].
 
-- [pipenv][pipenv]: Recommended by the [PyPA][pypa]. Uses a (non-standard)
-  `Pipfile` and `Pipfile.lock`. Pipenv poineered some great ideas in the Python
-  ecosystem, but personally I avoid pipenv because, I think, it tries to do too
-  much, and ends up creating as many problems for me as it solves.
+- [pipenv][pipenv]: Recommended by [PyPA][pypa]. Uses a (non-standard) `Pipfile`
+  and `Pipfile.lock`. Pipenv poineered some great ideas in the Python ecosystem.
+  A lot of people love Pipenv because it forces everyone into roughly the same
+  workflow.
   
-  I think the folks over at [PyPA][pypa] have done a disservice by recommending
-  pipenv in their [Tool Recommendations][pypa-tools] and their guide on
-  [Managing Application Dependencies][pypa-deps]. It's telling that they do not
-  use pipenv in their guide on [Packaging and distributing projects][pypa-dist],
-  nor in their [sample project][pypa-sample].
+  **Opinion**: Personally I avoid pipenv because, I think, it tries to do too
+  much, and ends up creating as many problems for me as it solves. I think the
+  folks over at [PyPA][pypa] have done a disservice by recommending pipenv in
+  their [Tool Recommendations][pypa-tools] and their guide on [Managing
+  Application Dependencies][pypa-deps]. It's telling that they do not use pipenv
+  in their guide on [Packaging and distributing projects][pypa-dist], nor in
+  their [sample project][pypa-sample].
   
   Mostly, pipenv clashes the ethos of programming that I try to follow, which is
   one of [Programming with Hand Tools][hand-tools]. Pipenv is not a simple,
   composable tool; you either go all-in (and force everyone else you work with
-  to do so as well), or you don't use it at all.
+  to do so as well), or you don't use it at all. Pipenv might be a great choice
+  for you; I just don't think it difinitively "the winner", and it should not be
+  publicized as such by the PyPA.
 
 [pypa]: https://packaging.python.org
 [pep517-tool]: https://pypi.org/project/pep517
