@@ -63,8 +63,8 @@ with the `pyproject.toml`.
   one of [Programming with Hand Tools][hand-tools]. Pipenv is not a simple,
   composable tool; you either go all-in (and force everyone else you work with
   to do so as well), or you don't use it at all. Pipenv might be a great choice
-  for you; I just don't think it difinitively "the winner", and it should not be
-  publicized as such by the PyPA.
+  for you; I just don't think it's difinitively "the winner", and it should not
+  be publicized as such by [PyPA][pypa].
 
 [pypa]: https://packaging.python.org
 [pep517-tool]: https://pypi.org/project/pep517
