@@ -28,27 +28,25 @@ using `setuptools`, `wheel`, and `twine`.
 The python packaging landscape is pretty full with tools trying to be compatible
 with the `pyproject.toml`.
 
-- [build][pypa-build]: Adopted into [PyPA][pypa].
+- [build][pypa-build]
 
-  This tool is currently recommended on the setuptools site:
-  https://setuptools.readthedocs.io/en/latest/build_meta.html
+  Adopted into [PyPA][pypa]. This tool is currently recommended on the
+  setuptools site: https://setuptools.readthedocs.io/en/latest/build_meta.html
 
-- [pep517][pep517-tool] which you can currently use like:
+- [pep517][pep517-tool]
 
-  ```bash
-  python -m pep517.build path/to/source
-  ```
-
-  This project is currently working to discourage people from using it from the
-  CLI, and will instead only be a library. It is currently (April 2021) point
-  people to [build][pypa-build] project. See:
+  This project used to be a CLI program but is currently reposition itself as
+  only a library. For folks who want a CLI, it is currently (April 2021)
+  pointing people to [build][pypa-build]. See:
   https://github.com/pypa/pep517/issues/91
 
 - [poetry][poetry]
 
-- [pipenv][pipenv]: Recommended by [PyPA][pypa]. Uses a (non-standard) `Pipfile`
-  and `Pipfile.lock`. Pipenv poineered some great ideas in the Python ecosystem.
-  A lot of people love Pipenv because it forces everyone into roughly the same
+- [pipenv][pipenv]
+
+  Recommended by [PyPA][pypa]. Uses a (non-standard) `Pipfile` and
+  `Pipfile.lock`. Pipenv poineered some great ideas in the Python ecosystem. A
+  lot of people love Pipenv because it forces everyone into roughly the same
   workflow.
 
   **Opinion**: Personally I avoid pipenv because, I think, it tries to do too
