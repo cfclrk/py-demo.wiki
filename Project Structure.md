@@ -7,23 +7,27 @@ Some good blogs that explain this:
 - <http://andrewsforge.com/article/python-new-package-landscape/>
 - <https://docs.pytest.org/en/latest/goodpractices.html#choosing-a-test-layout-import-rules>
 
-The `setuptools` itself has some info:
+The `setuptools` documentation itself has some info:
 
-- <https://setuptools.readthedocs.io/en/latest/setuptools.html#using-a-src-layout>
+- <https://setuptools.readthedocs.io/en/latest/userguide/declarative_config.html#using-a-src-layout>
 
 # Packaging
 
 ## Use a pyproject.toml?
 
-Yes, eventually, it should use a `pyproject.toml`. It's not a question of
-_whether_ we should use the `pyproject.toml`, but _when_.
+Yes! At least eventually; it's just a question of when (now?).
 
-[PEP517][pep517] *A build-system independent format for source trees* should
+[PEP517][pep517] **A build-system independent format for source trees** should
 eventually let us get rid of all the `pip install -U pip setuptools` stuff in
 the GitHub Actions workflows (not to mention local development).
 
 As of python 3.9, the [official documentation][distributing] still recommends
-using `setuptools`, `wheel`, and `twine`.
+using `setuptools`, `wheel`, and `twine`:
+
+ > The currently recommended build and distribution tools can be installed by
+ > invoking the pip module at the command line:
+ >
+ >     python -m pip install setuptools wheel twine
 
 The python packaging landscape is pretty full with tools trying to be compatible
 with the `pyproject.toml`.
@@ -31,7 +35,10 @@ with the `pyproject.toml`.
 - [build][pypa-build]
 
   Adopted into [PyPA][pypa]. This tool is currently recommended on the
-  setuptools site: https://setuptools.readthedocs.io/en/latest/build_meta.html
+  [setuptools
+  site](https://setuptools.readthedocs.io/en/latest/build_meta.html).
+
+  > To build the package, use [PyPA build][pypa-build]
 
 - [pep517][pep517-tool]
 
