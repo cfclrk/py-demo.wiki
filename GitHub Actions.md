@@ -34,32 +34,34 @@ suggests setting the `Accept` header to [application/octet-stream][octet-stream]
 
 Appropriate MIME types for an executable binary might be any of:
 
-  - `application/octet-stream`: Stuff, could be anything
-  - `application/x-mach-binary`: A MacOS executable binary
-  - `application/x-executable`: A Linux executable binary
+- `application/octet-stream`: Stuff, could be anything
+- `application/x-mach-binary`: A MacOS executable binary
+- `application/x-executable`: A Linux executable binary
 
 Some repositories just set the `content-type` to `application/octet-stream` for
 every asset. This works, but I think it's best to narrow things down as much as
 possible. Using more specific content types can be really helpful to programs
 that attempt to discover and download assets.
 
-For example, say I want to programmatically fetch a GitHub Release asset
-suitable for my MacBook. I might write a script like this:
+For example, say you want to programmatically fetch a GitHub Release asset
+suitable for my MacBook. You might write a script like this:
 
 ``` bash
-repoUrl=https://api.github.com/repos/cfclrk/py-demo
+RepoURL=https://api.github.com/repos/cfclrk/py-demo
 
-assetId=$(curl -s $repoUrl/releases/latest \
-    | jq '.assets[] | select(.content_type == "application/x-mach-binary").id')
+Asset=$(curl -s $RepoURL/releases/latest \
+            | jq '.assets[]
+                  | select(.content_type == "application/x-mach-binary")
+                  | .id')
 
-curl -sSL -H "Accept: application/octet-stream" \
-    $repoUrl/releases/assets/$assetId \
-    -o py-demo
+curl -sSL \
+     $RepoURL/releases/assets/$Asset \
+     -o py-demo
 ```
 
-Without being able to filter assets by their `content_type`, I would have to
-invent heuristics like "is this asset's name something like `.*-darwin-amd64` or
-`.*-darwin-x86_64`?"
+Without being able to filter assets by their `content_type`, you have to invent
+additional heuristics like: "does the asset's name contain `darwin-amd64` or
+`darwin-x86_64`?"
 
 [magic-number]: https://en.wikipedia.org/wiki/File_format#Magic_number
 [mime-type]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types/Common_types
